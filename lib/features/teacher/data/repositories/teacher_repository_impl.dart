@@ -9,6 +9,6 @@ class TeacherRepositoryImpl implements TeacherRepository {
   @override
   Future<List<Teacher>> getTeachers() async {
     final models = await remote.fetchTeachers();
-    return models.map((m) => m.toEntity()).toList();   // trả về Entity, không lộ DTO
+    return models.map((m) => m.toEntity()).toList();
   }
 }
