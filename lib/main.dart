@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'injection_container.dart';
-import 'features/teacher/presentation/pages/teacher_list_page.dart';
+import 'home_page.dart';
 
 void main() {
   setupDependencies();
@@ -13,6 +14,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: TeacherListPage(),
+    home: HomePage(),
   );
 }
