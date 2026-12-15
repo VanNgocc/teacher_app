@@ -1,0 +1,25 @@
+name: melos_test
+publish_to: none
+
+workspace:
+  - packages/demo_package
+  - packages/demo_package_1
+  - packages/demo_package_2
+  - apps/demo_app
+  - apps/demo_app_1
+
+environment:
+  sdk: ^3.14.3
+
+dev_dependencies:
+  melos: ^8.11.0
+
+melos:
+  scripts:
+    build:
+      exec:
+        command: dart run build_runner build --delete-conflicting-outputs
+        concurrency: 4 
+      packageFilters:
+        dependsOn:
+          - build_runner
