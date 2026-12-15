@@ -1,10 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:clean_arch_demo/features/teacher/domain/entities/teacher.dart';
-import 'package:clean_arch_demo/features/teacher/domain/repositories/teacher_repository.dart';
-import 'package:clean_arch_demo/features/teacher/domain/usecases/get_teachers.dart';
-import 'package:clean_arch_demo/features/teacher/presentation/bloc/teacher_bloc.dart';
-import 'package:clean_arch_demo/features/teacher/presentation/bloc/teacher_event.dart';
-import 'package:clean_arch_demo/features/teacher/presentation/bloc/teacher_state.dart';
+import 'package:teacher_demoapp/features/teacher/domain/entities/teacher.dart';
+import 'package:teacher_demoapp/features/teacher/domain/repositories/teacher_repository.dart';
+import 'package:teacher_demoapp/features/teacher/domain/usecases/get_teachers.dart';
+import 'package:teacher_demoapp/features/teacher/presentation/bloc/teacher_bloc.dart';
+import 'package:teacher_demoapp/features/teacher/presentation/bloc/teacher_event.dart';
+import 'package:teacher_demoapp/features/teacher/presentation/bloc/teacher_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeTeacherRepository implements TeacherRepository {
@@ -22,8 +22,12 @@ class FakeTeacherRepository implements TeacherRepository {
 
 void main() {
   const an = Teacher(id: '1', fullName: 'An', subject: 'Toán', isActive: true);
-  const binh =
-      Teacher(id: '2', fullName: 'Bình', subject: 'Văn', isActive: true);
+  const binh = Teacher(
+    id: '2',
+    fullName: 'Bình',
+    subject: 'Văn',
+    isActive: true,
+  );
 
   TeacherBloc buildBloc(FakeTeacherRepository repository) =>
       TeacherBloc(GetTeachers(repository));

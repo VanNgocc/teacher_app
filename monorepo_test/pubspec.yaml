@@ -1,0 +1,23 @@
+name: monorepo_test
+publis_to: none
+
+workspace:
+  - apps/teacher_app
+  - packages/package_one
+  - packages/package_two
+
+environment:
+  sdk: ^3.14.3
+
+dev_dependencies:
+  melos: ^8.11.0
+
+melos:
+  scripts:
+    build:
+      exec:
+        command: dart run build_runner build --delete-conflicting-outputs
+        concurrency: 1
+      packetFilters:
+        dependsOn:
+          - build_runner
